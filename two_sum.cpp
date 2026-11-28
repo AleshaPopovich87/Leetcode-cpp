@@ -5,43 +5,36 @@ using namespace std;
 
 class Solution {
 public:
-    vector<int> twoSum(vector<int>& nums, int target) {
-
-        // initializing map , and vector to return
-        unordered_map<int,int> table (nums.size());
-        vector<int> toReturn (2);
-        int n= static_cast<int>(nums.size());
-
-        // adding key,pair values to map
-        for(int i=0 ; i<n;i++){
-            if(table.find(nums[i])==table.end()) 
-
-            // if the key isnt in the map yet it will return table.end()
-            // and then we can add it safely -> now it will prevent us from
-            // adding duplicates
-                table.insert({nums[i],i});
-        }
-            
+    vector<int> twoSum(vector<int>& nums, int target) { 
         
-        // checking for each element if it's
-        // complement in relation to the target exsists
-        // and isnt the same index
-        // (like for target 12 which contains 6 which in
-        //  of it's own a false positive)
+        // so we can compare int i in
+        // fors to nums.size() which is type size_t
+        int n = static_cast<int>(nums.size());
 
-        for(int i=0 ; i<n;i++)
-            if(table.find(target-nums[i])!=table.end() && table[target-nums[i]] != i) { 
-                // meaning there is a key like that because always the left
-                // side gets checked first we checked exsistance of key and
-                // then accessed table via[]
+        unordered_map<int,int> seen ; 
+        // the val in nums[i] is the key
+        // and the index for it i is the val
 
-                toReturn = {i,table[target-nums[i]]}; 
-                // now table[] is
-                // safe because we checked for key existance
+        vector<int> r (2);
+        
+        for(int i=0; i< nums.size(); i++){
 
-                return toReturn;
-            }
-        return toReturn; // we have to return something in case there isn't
+            // if the val wasnt seen yet add it to seen
+            if(seen.find(nums[i])==seen.end()) 
+            // checking if nums[i] is in seen as a key
+                seen[nums[i]] = i;
+            
+            // if the complement is in seen and its
+            // index isnt the curr i, we return that val with i
+            int comp = target-nums[i];
+            if(seen.find(comp)!=seen.end()) 
+            // checks if complement is a key in seen
+                if(seen[comp]!=i){
+                    r ={i,seen[comp]};
+                }
+        }
+        return r; // in the case of no such pair
+        // which cannot be by the question description but still..
     }
 };
 
